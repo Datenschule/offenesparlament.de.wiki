@@ -293,26 +293,143 @@ Anzahl der Redner pro Kategorie aufgeteilt nach Landesliste
 Metainformationen zu allen Abgeordneten, diein den Reden vorkommen
 
 **Returns:**
+
 | Key | Beschreibung  |
 |----|---|
 | agw_id | identifier des MdB auf [abgeordnetenwatch.de](http://abgeordnetenwatch.de) |
-| birth_date | Geburtsda |
-| education |  |
-| education_category |  |
-| election_list |  |
-| first_name |  |
-| gender |  |
-| id |  |
-| last_name |  |
-| list_won |  |
-| party |  |
-| picture |  |
-| profile_url |  |
+| birth_date | Geburtsdatum des MdB (YYYY-MM-DD) |
+| education | Beruf des MdB |
+| education_category | Berufsgruppe des MdB |
+| election_list | Landesliste durch die der MdB bei der Bundestagswahl aufgestellt worden ist |
+| first_name | Vorname |
+| gender | Geschlecht (männlich oder weiblich) |
+| id | interner identifier |
+| last_name | Nachname |
+| list_won | gibt an, ob der MdB über einen Listenplatz in den Bundestag gekommen ist oder direkt gewählt wurde  |
+| party | Fraktion des MdB |
+| picture | Profilbuld von [bundestag.de](https://bundestag.de/abgeordnete) |
+| profile_url | URL des Profils auf [abgeordnetenwatch.de](https://abgeordnetenwatch.de) |
+
+**Beispiel:**
+
+```
+{
+  "data": [
+    {
+      "agw_id": "c6197a70-52a4-46d4-9686-255cddb2caac",
+      "birth_date": "1970-08-24",
+      "education": "Diplom-Politologe",
+      "education_category": null,
+      "election_list": "Landesliste Hessen",
+      "first_name": "Michael",
+      "gender": "male",
+      "id": 1687,
+      "last_name": "Roth",
+      "list_won": "true",
+      "party": "SPD",
+      "picture": "http://www.bundestag.de/blueprint/servlet/image/241492/Hochformat__2x3/177/265/32ce9a113797cad89b1bfc70eac0d01e/rE/roth_michael_gross.jpg",
+      "profile_url": "https://www.abgeordnetenwatch.de/profile/michael-roth/archive/216871",
+      "top_id": null
+    },
+...
+```
 
 ### /api/mdb/speech_by_category
 
+Gibt die Anzahl der Reden pro MdB für jede Kategorie zurück
+
+**Beispiel:**
+
+```
+[
+  {
+    "category": "Au\u00dfenpolitik und internationale Beziehungen",
+    "count": 3,
+    "first_name": "Achim",
+    "last_name": "Post",
+    "party": "SPD",
+    "picture": "http://www.bundestag.de/blueprint/servlet/image/241440/Hochformat__2x3/177/265/ee8a7dc2b26a3d8a47e48999a8402f03/VW/post_achim_gross.jpg",
+    "profile_url": "https://www.abgeordnetenwatch.de/profile/achim-post-0",
+    "speaker_fp": "achim-post",
+    "speaker_key": 1412
+  },
+  {
+    "category": "Europapolitik und Europ\u00e4ische Union",
+    "count": 1,
+    "first_name": "Achim",
+...
+```
+
 ### /api/mdb/speech_sum
 
+Gesamtzahl der Redeminuten pro MdB für jede Kategorie
+
+**Beispiel**
+
+```
+[
+  {
+    "count": 7,
+    "first_name": "Achim",
+    "last_name": "Post",
+    "party": "SPD",
+    "picture": "http://www.bundestag.de/blueprint/servlet/image/241440/Hochformat__2x3/177/265/ee8a7dc2b26a3d8a47e48999a8402f03/VW/post_achim_gross.jpg",
+    "profile_url": "https://www.abgeordnetenwatch.de/profile/achim-post-0",
+    "speaker_fp": "achim-post",
+    "speaker_key": 1412
+  },
+  {
+    "count": 71,
+    "first_name": "Agnieszka",
+    "last_name": "Brugger",
+...
+```
+
 ### /api/mdb/aggregated
+Gruppiert alle MdBs nach angegeben Attribut und liefert die Gruppen und Anzahl als Objekt zurück
+
+**Parameter:**
+
+* attribute -> mögliche Werte sind: election_list, education_category, gender
+
+**Beispiel:**
+```
+Request: /api/mdb/aggregated?attribute=election_list
+
+{
+    "Landesliste Baden-Württemberg": 52,
+    "Landesliste Bayern": 76,
+    "Landesliste Berlin": 25,
+    "Landesliste Brandenburg": 19,
+    "Landesliste Bremen": 6,
+    "Landesliste Hamburg": 11,
+    "Landesliste Hessen": 45,
+    "Landesliste Mecklenburg-Vorpommern": 13,
+    "Landesliste Niedersachsen": 56,
+    "Landesliste Nordrhein-Westfalen": 125,
+    "Landesliste Rheinland-Pfalz": 31,
+    "Landesliste Saarland": 8,
+    "Landesliste Sachsen": 27,
+    "Landesliste Sachsen-Anhalt": 19,
+    "Landesliste Schleswig-Holstein": 24,
+    "Landesliste Thüringen": 19,
+    "null": 0
+}
+```
 
 ### /api/mdb/aggregated/age
+
+Gruppiert die MdBs nach Namen
+
+**Beispiel:**
+```
+{
+    "20 - 29": 1,
+    "30 - 39": 49,
+    "40 - 49": 132,
+    "50 - 59": 228,
+    "60 - 69": 195,
+    "70 - 79": 24,
+    "80 - 89": 1
+}
+```
