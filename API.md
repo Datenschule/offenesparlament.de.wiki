@@ -2,10 +2,31 @@
 
 Anfrage der Tagesordnungspunkte
 
+Die Suche Kann zusätzlich über einee Liste von Parametern gefiltert werden. Die Filterung ist additiv, es müssen also alle eingestellten Filter erfüllt sein. Einträge für den gleichen Filter kommen einfach doppelt vor Mögliche Suchfilter sind:
+
+| Parameter | Bedeutung  |
+|----|---|
+| search | Suchfilter für den Volltext aller Reden und Äußerungen der verschschiedenen Tagesordnungspunkte |
+| people | MdB die zu den TOPs gesprochen haben müssen |
+| years | Eingrenzung des Zeitraums anhand des Jahres |
+| categories | Eingrenzung auf spezielle Kategorien |
+
+Ein Request könnte sein:
+```
+/api/tops/?people=alexander-dobrindt&people=oliver-krischer&search=Abgasskandal
+```
+
+Um Nur Tops...
+
+* ... in denen das Wort Abgasskandal vorkommt
+* ... zu denen sowohl Alexander Dobrindt als auch Oliver Krischer gesprochen
+
+zu erhalten
+
 **Return:** Kategorie, Name, TOP Bezeichner, Title
 
 **Beispiel:**
-   ```{
+```{
   "data": [
     {
       "session": {
